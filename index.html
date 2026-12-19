@@ -66,20 +66,32 @@ dialog{background:var(--bar);border:1px solid #494b4e;max-width:96vw;max-height:
  .library:has(.offline .card:only-child) .fallback{grid-area:4/2;flex-direction:column;align-self:start;margin:10px 0;padding:16px 0 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
  .fallback p{line-height:1.55}.fallback strong{font-weight:550}
 }
+.account{display:flex;align-items:center;margin-left:auto;gap:12px}.logout{color:var(--muted);padding:8px}.logout:hover{color:var(--text)}
+.locked nav,.locked .account{display:none}.locked .top{display:flex;justify-content:center;min-height:77px;padding:0}
+#main.login{display:grid;place-items:center;min-height:calc(100dvh - 82px);padding:42px 0 64px}
+.gate{width:min(100%,420px);text-align:center}.gate h1{font:clamp(2.2rem,4vw,3rem)/1.1 var(--serif);letter-spacing:-.048em}
+.gateIcon{margin:0 auto 21px;width:54px;height:54px;display:grid;place-items:center;color:var(--accent);border:1px solid #63503c;background:#2c261f;border-radius:50%}.gateIcon svg{width:24px;height:24px}
+.gate p{color:var(--muted);font-size:1.04rem;line-height:1.55;margin:16px auto 28px;max-width:34ch}
+.gate small{margin:24px auto 0;border-top:1px solid var(--line);padding:20px 10px 0;display:block;max-width:42ch}
+.gate form{text-align:left;display:grid;gap:10px;max-width:356px;margin:auto}.gate label{font-size:.94rem;font-weight:500}.gate input[type=text]{text-transform:uppercase;letter-spacing:.13em;text-align:center;padding:13px;font:1.2rem/1.35 ui-monospace,Consolas,monospace;width:100%;border-color:#515355}
+.gate .primary{min-height:48px;font-size:1rem;margin-top:3px}.gate .error:empty{display:none}.gate .remember{padding:5px 0 7px;display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:400;cursor:pointer}.remember input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+@media(max-width:840px){.account{gap:4px}.logout span{display:none}.account #share span{display:none}.top{gap:8px 18px}.account #share{min-width:37px;padding:7px}.locked .top{min-height:62px}#main.login{min-height:calc(100dvh - 63px)}}
+@media(max-width:700px){.account{grid-column:2;grid-row:1}.gate{max-width:92vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 </style>
 </head>
-<body><header><div class="top">
+<body class="locked"><header><div class="top">
 <a class="brand" id="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWRjNThlIiBzdHJva2Utd2lkdGg9IjIiPjxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIzMSIgaGVpZ2h0PSIyNSIgcng9IjMiIHRyYW5zZm9ybT0icm90YXRlKC0xMCAxOCAxOCkiLz48cmVjdCB4PSI4IiB5PSIxMSIgd2lkdGg9IjMxIiBoZWlnaHQ9IjI1IiByeD0iMyIgZmlsbD0iIzE0MTYxOSIvPjxwYXRoIGQ9Ik04IDMxbDktMTAgNyA3IDUtNSAxMCAxME0xMyAzNmgyMiIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMTcuNSIgcj0iMiIgZmlsbD0iI2VkYzU4ZSIgc3Ryb2tlPSJub25lIi8+PC9zdmc+Cg==" width="38" height="38" alt="">Семейный архив</a>
 <nav><a id="gallery">Галерея</a><a id="discussion">Обсуждения</a></nav>
-<button id="share" type="button" class="outline" aria-label="Поделиться ссылкой" hidden></button>
+<div class="account"><button hidden id="logout" type="button" class="logout" title="Выйти и забыть код на этом устройстве" aria-label="Выйти из архива"><svg viewBox="0 0 24 24"><path d="M10 3H4v18h6 M9 12h12 M16 7l5 5-5 5"/></svg><span>Выйти</span></button><button id="share" type="button" class="outline" aria-label="Поделиться ссылкой" hidden></button></div>
 </div></header>
 <main id="main"><div class="notice">Открываем архив…</div></main>
 <div id="toast" role="status" hidden></div>
 <dialog id="dialog"><div id="dhead"><h2 id="dtitle"></h2><button id="close" class="icon" aria-label="Закрыть">×</button></div><div id="modal"></div></dialog>
 <noscript>Для сравнения фотографий включите JavaScript.</noscript>
 <script>
+window.archiveGate={"salt":"CXiXTbLfcH9RmBbHVRYk/Q==","rounds":600000,"pass":"9NxJCd4X2dJRNUTz+0x6jTfg6ID6pKdXQ5ExOgiC7t1zWW5yUmyRNpms70ZdIVvnOHNW3Q==","address":"0fK2G8kgUbuEzPJOhr914DF1e3Z8HhbN8quGu+0M9Gyrulc+YDIlQsRKX7+1uZnIZt87kNAgPhTRIrgCjRdYD/41ujciwVNefO56fdI0C27+O0G9lXwo+ovMDNuYsut9KwU="};
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const h=s=>String(s??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
@@ -106,18 +118,85 @@ const plural=(n,a,b,c)=>n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>1&&n%10<5?
 const many=n=>plural(n,'версия','версии','версий'),manyNotes=n=>plural(n,'комментарий','комментария','комментариев');
 const size=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' МБ':Math.ceil(n/1024)+' КБ';
 const time=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const getParams=()=>new URLSearchParams(location.hash.slice(1));
-let params=getParams(),key=params.get('key')||'',host=params.get('server')||location.origin;
-try{
- const u=new URL(host);
- if(u.origin!==location.origin&&u.protocol!=='https:')throw Error();
- host=u.origin;
-}catch{host=location.origin;key=''}
-const api=host+'/api/'+encodeURIComponent(key)+'/';
+const ticket=window.archiveGate;
+const validKey=s=>/^[a-zA-Z0-9_-]{32,64}$/.test(s||'');
+const getParams=()=>{
+ const raw=location.hash.slice(1);
+ const p=new URLSearchParams(raw);
+ const invite=raw.split('&')[0];
+ if(validKey(invite)){p.delete(invite);p.set('key',invite)}
+ return p;
+};
+const screenParams=p=>Object.fromEntries([...p].filter(([k])=>['photo','a','b','split','n','focus','view','tab'].includes(k)));
+let params=getParams(),key='',host=location.origin,publicRoot='',api='';
 const endpoint=id=>'photos/'+encodeURIComponent(id);
 const asset=(id,file,dl=false)=>api+endpoint(id)+(dl?'/download/':'/asset/')+encodeURIComponent(file);
-const href=(extra={})=>'#'+new URLSearchParams({key,...(host===location.origin?{}:{server:host}),...extra});
-const route=(extra)=>{const u=new URL(location.href);u.hash=href(extra);history.replaceState(null,'',u);params=getParams()};
+const href=(extra={})=>'#'+new URLSearchParams(screenParams(new URLSearchParams(extra)));
+const route=(extra)=>{const u=new URL(location.href);u.hash=href(extra).slice(1);history.replaceState(null,'',u);params=getParams()};
+const storageKey='archive-access:'+location.pathname.replace(/index\.html$/,'');
+const readStored=()=>{try{return sessionStorage.getItem(storageKey)||localStorage.getItem(storageKey)||''}catch{return ''}};
+const forget=()=>{try{localStorage.removeItem(storageKey);sessionStorage.removeItem(storageKey)}catch{}};
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const toURL=data=>btoa(String.fromCharCode(...new Uint8Array(data))).replaceAll('/','_').replaceAll('+','-').replace(/=+$/,'');
+async function unseal(cryptoKey,value){
+ const box=bytes(value);
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12)},cryptoKey,box.slice(12));
+}
+async function fromCode(code){
+ const password=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+ const ck=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(ticket.salt),iterations:ticket.rounds,hash:'SHA-256'},password,{name:'AES-GCM',length:256},false,['decrypt']);
+ return toURL(await unseal(ck,ticket.pass));
+}
+async function activate(value,remember){
+ if(!validKey(value))throw Error();
+ if(ticket){
+  const guest=await crypto.subtle.importKey('raw',bytes(value),'HKDF',false,['deriveKey']);
+  const ck=await crypto.subtle.deriveKey({name:'HKDF',salt:new Uint8Array(32),info:new TextEncoder().encode('photo-gallery/endpoint/v1'),hash:'SHA-256'},guest,{name:'AES-GCM',length:256},false,['decrypt']);
+  const decoded=JSON.parse(new TextDecoder().decode(await unseal(ck,ticket.address)));
+  const server=new URL(decoded.server),site=new URL(decoded.site);
+  if(server.protocol!=='https:'||site.protocol!=='https:')throw Error();
+  publicRoot=site.href;
+  host=window.archiveLocal?location.origin:server.origin;
+ }else if(!window.archiveLocal)throw Error();
+ key=value;api=host+'/api/'+encodeURIComponent(key)+'/';
+ if(remember!==null){
+  forget();
+  try{(remember?localStorage:sessionStorage).setItem(storageKey,key)}catch{}
+ }
+ route(screenParams(getParams()));
+ document.body.classList.remove('locked');
+ $('#logout').hidden=false;
+ await open();
+}
+function requestEntry(error=''){
+ document.body.classList.add('locked');
+ $('#share').hidden=$('#logout').hidden=true;
+ $('#main').className='login';
+ $('#home').href=location.pathname;
+ $('#main').innerHTML='<section class="gate"><div class="gateIcon">'+ico('lock')+'</div><h1>Вход в архив</h1><p>Введите семейный код для доступа к&nbsp;фотографиям и&nbsp;обсуждениям.</p><form id="unlock"><label for="familyCode">Код доступа</label><input id="familyCode" name="archiveCode" placeholder="XXXX-XXXX-XXXX" type="text" spellcheck="false" autocapitalize="characters" autocomplete="off" maxlength="64" required><label class="remember"><input id="remember" type="checkbox" checked>Запомнить на этом устройстве</label><div role="alert" class="error" id="entryError">'+h(error)+'</div><button class="primary" type="submit">Открыть архив</button></form><small>Если у вас есть ссылка-приглашение, откройте её целиком. Вводить код не потребуется.</small></section>';
+ const el=$('#familyCode'),form=$('#unlock');
+ el.oninput=()=>{$('#entryError').textContent=''};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const submit=form.querySelector('button'),v=el.value.trim().toUpperCase().replace(/[\s-]/g,'');
+  if(!/^[A-HJ-NP-Z2-9]{12}$/.test(v)){$('#entryError').textContent='В коде 12 латинских букв и цифр.';el.focus();return}
+  submit.disabled=true;submit.textContent='Проверяем…';
+  try{await activate(await fromCode(v),$('#remember').checked)}
+  catch{submit.disabled=false;submit.textContent='Открыть архив';$('#entryError').textContent='Код не подошёл. Проверьте символы и попробуйте ещё раз.';el.select()}
+ };
+}
+async function enter(){
+ if(!isSecureContext){const u=new URL(location.href);u.protocol='https:';location.replace(u.href);return}
+ const p=getParams(),invited=p.has('key'),value=p.get('key')||readStored();
+ if(invited||p.has('server'))route(screenParams(p));
+ if(value){
+  try{await activate(value,invited?true:null);return}catch{if(!invited)forget()}
+ }
+ requestEntry(value?'Приглашение недействительно. Введите семейный код.':'');
+}
+$('#logout').onclick=()=>{
+ forget();key='';dispose();epoch++;route({});location.reload();
+};
 const mem={get:k=>{try{return localStorage.getItem('archive:'+k)||''}catch{return ''}},set:(k,v)=>{try{localStorage.setItem('archive:'+k,v)}catch{}}};
 let timer,dispose=()=>{},epoch=0;
 function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,3400)}
@@ -126,9 +205,9 @@ $('#close').onclick=()=>$('#dialog').close();
 $('#dialog').onclick=e=>{if(e.target===$('#dialog'))$('#dialog').close()};
 $('#share').innerHTML=ico('share')+'<span>Поделиться</span>';
 $('#share').onclick=()=>{
- const where=window.archiveAddress;
- const destination=where?where.frontend+'#'+new URLSearchParams({...Object.fromEntries(getParams()),key,server:where.server}):location.href;
- modal('Ссылка для просмотра','<div class="modalbox"><p>По этой ссылке можно открывать все снимки архива, скачивать оригиналы и оставлять комментарии без регистрации. Передавайте её только тем, кому доверяете.</p><input readonly aria-label="Ссылка на текущую страницу" value="'+h(location.href)+'"><div class="line"><small>Откроется текущая страница</small><button class="primary" id="copy">Скопировать</button></div></div>');
+ const extra=new URLSearchParams(screenParams(getParams())).toString();
+ const destination=(publicRoot||location.origin+location.pathname)+'#'+key+(extra?'&'+extra:'');
+ modal('Приглашение в архив','<div class="modalbox"><p>Приглашение откроет весь архив без ввода кода. Гость сможет скачивать оригиналы и оставлять комментарии. Передавайте ссылку только близким.</p><input readonly aria-label="Ссылка на текущую страницу" value="'+h(location.href)+'"><div class="line"><small>Откроется текущая страница</small><button class="primary" id="copy">Скопировать</button></div></div>');
  const box=$('#modal input');box.value=destination;box.select();
  $('#copy').onclick=async()=>{box.select();try{await navigator.clipboard.writeText(box.value)}catch{if(!document.execCommand('copy'))return $('#copy').textContent='Нажмите Ctrl+C'}
  $('#dialog').close();toast('Ссылка скопирована')};
@@ -205,16 +284,15 @@ async function open(){
  dispose();dispose=()=>{};const token=++epoch;
  if($('#dialog').open)$('#dialog').close();
  params=getParams();
- if((params.get('key')||'')!==key||(params.get('server')||location.origin)!==host){location.reload();return}
+ if(params.has('key')||params.has('server')){await enter();return}
+ if(!location.hash&&location.href.endsWith('#'))route({});
  const id=params.get('photo'),disc=params.get('view')==='recent';
  $('#main').className=id?'':'library';
  $('#home').href=$('#gallery').href=href();$('#discussion').href=href({view:'recent'});
  $('#gallery').className=disc?'':'here';$('#discussion').className=disc?'here':'';
  document.title='Семейный архив';
  window.scrollTo(0,0);
- if(!/^[a-zA-Z0-9_-]{32,64}$/.test(key)){
-  $('#main').innerHTML=empty('Семейный архив','Откройте полную ссылку, которой с вами поделился владелец архива.','lock');return;
- }
+ if(!validKey(key)){requestEntry();return}
  $('#main').innerHTML='<div class="notice">Загрузка…</div>';$('#main').dataset.done='pending';
  const early=setTimeout(()=>{if(host!==location.origin&&$('#main').dataset.done==='pending')offline(token,false)},1350);
  try{
@@ -470,7 +548,9 @@ function viewer(p,notes,token){
  const poll=setInterval(refresh,9500);document.addEventListener('visibilitychange',refresh);window.addEventListener('focus',refresh);
  return ()=>{active=false;observe.disconnect();clearInterval(poll);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('focus',refresh);window.removeEventListener('keydown',escape)};
 }
-window.addEventListener('hashchange',open);
-open();
+window.addEventListener('hashchange',()=>key?open():enter());
+window.addEventListener('storage',e=>{if(e.key===storageKey&&!e.newValue&&key&&!readStored())location.reload()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!readStored())location.reload()});
+enter();
 
 </script></body></html>
